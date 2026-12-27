@@ -38,6 +38,8 @@ CONTENTS
 5_Source_code         Scripts that generated everything. Some use absolute
                       paths (/home/claude/...) that must be changed to run them.
 
-prompts.md            All prompts and replies from the conversation
-
-Neither model had been test-printed when these files were made.
+PRINTING NOTES
+Both models have been test-printed, and elephant footing can make assembly
+tricky. If parts are tight, trim the flared edge of the first layer with a
+sharp knife, or increase "Elephant foot compensation" in PrusaSlicer. The
+supplied print files use 0.2 mm.
