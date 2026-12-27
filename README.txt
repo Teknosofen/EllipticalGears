@@ -39,7 +39,11 @@ CONTENTS
                       paths (/home/claude/...) that must be changed to run them.
 
 PRINTING NOTES
-Both models have been test-printed, and elephant footing can make assembly
-tricky. If parts are tight, trim the flared edge of the first layer with a
-sharp knife, or increase "Elephant foot compensation" in PrusaSlicer. The
-supplied print files use 0.2 mm.
+Both models have been test-printed. In the first version, elephant footing
+made assembly tricky: the holes had to be reamed and every tooth trimmed.
+The current files have a 0.5 mm chamfer around the underside of all teeth,
+holes and splines, and slightly wider axle holes. This version has not been
+test-printed yet.
+
+The base plate axles are unchanged, so an existing plate can be reused. Files
+ending in _utan_platta (without plate) print everything except the plate.

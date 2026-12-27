@@ -1,4 +1,5 @@
 from core import *
+from cham import slabs
 import json, trimesh, os
 from shapely.geometry import LineString, MultiPoint, box
 order=[1,2,3,4,5]; d=[R[i]+R[i+1] for i in range(1,5)]
@@ -27,7 +28,7 @@ for s0 in np.linspace(0,L,240,endpoint=False):
         worst=max(worst,q[i].intersection(q[i+1]).area); gaps.append(q[i].distance(q[i+1]))
     nonadj=min(nonadj,min(q[i].distance(q[j]) for i in range(5) for j in range(i+2,5)))
 print('max overlapp mm2',worst,'min/max gap',min(gaps),max(gaps),'ej grannar',nonadj)
-H=4.0;BORE=5.4
+H=4.0;BORE=5.6
 F={}
 for n in D:
     f=D[n].difference(Point(0,0).buffer(BORE/2,64)); root=Polygon(pitch(n,np.linspace(0,n*L,2000*n,endpoint=False))).buffer(-DED)
@@ -47,7 +48,7 @@ def marks(n):
         m.append(Point(r*math.cos(t),r*math.sin(t)).buffer(1.1,24))
         if n>1:
             t+=math.pi/n; r=R[n]-AMP-DED
-            m.append(LineString([((r-1.4)*math.cos(t),(r-1.4)*math.sin(t)),((r-4.4)*math.cos(t),(r-4.4)*math.sin(t))]).buffer(.6,8))
+            m.append(LineString([((r-1.4)*math.cos(t),(r-1.4)*math.sin(t)),((r-3.4)*math.cos(t),(r-3.4)*math.sin(t))]).buffer(.6,8))
     return unary_union(m)
 ex=lambda p,h,z=0:(lambda m:(m.apply_translation([0,0,z]),m)[1])(trimesh.creation.extrude_polygon(p,h))
 polys=lambda g:list(getattr(g,'geoms',[g]))
@@ -55,9 +56,10 @@ def cone(r1,r2,h,z):
     m=trimesh.creation.revolve([[0,0],[r1,0],[r2,h],[0,h]],sections=96);m.apply_translation([0,0,z]);return m
 U3=lambda l:trimesh.boolean.union(l,engine='manifold')
 D3=lambda a,b:trimesh.boolean.difference([a]+b,engine='manifold')
+chx=lambda q,h:U3([ex(a,t+(.05 if i<3 else 0),z) for i,(a,z,t) in enumerate(slabs(q,h))])
 mesh={}
 for n in F:
-    m=ex(F[n],H); m=D3(m,[ex(q,2,H-.8) for q in polys(marks(n))])
+    m=chx(F[n],H); m=D3(m,[ex(q,2,H-.8) for q in polys(marks(n))])
     if n==5: kn=[cone(6,4.2,5,H-.01),cone(4.2,4.8,15,H+4.9),cone(4.8,3.6,1.5,H+19.8)];[k.apply_translation([41,0,0]) for k in kn];m=U3([m]+kn)
     mesh[f'hjul_{n}']=m
 T=4.0;BOSS=1.5;top=T+BOSS+H+.6
@@ -67,7 +69,7 @@ c=np.array(hull.centroid.coords[0])
 cand=[(x,y) for x in np.arange(b[0],b[2],3) for y in np.arange(b[1],b[3],3) if hull.buffer(-9).contains(Point(x,y)) and min(np.hypot(*(P-[x,y]).T))>13]
 if 0: s1=max(cand,key=lambda q:-q[0]+.5*q[1]); s2=max(cand,key=lambda q:np.hypot(q[0]-s1[0],q[1]-s1[1])); s3=max(cand,key=lambda q:min(np.hypot(q[0]-z[0],q[1]-z[1]) for z in(s1,s2)))
 scr=[tuple((P[i]+P[i+1])/2) for i in (1,2,3)]
-pl=[ex(hull,T)]
+pl=[chx(hull,T)]
 for p in P:
     for m in(cone(4.4,4.1,BOSS+.01,T-.01),cone(2.5,2.5,top-T-BOSS+.5,T+BOSS-.5),cone(1.8,1.8,4.4,top-.01),cone(1.8,1.4,.6,top+4.38)):
         m.apply_translation([*p,0]);pl.append(m)
@@ -77,7 +79,7 @@ for q in scr:
         z.apply_translation([*q,0]);cu.append(z)
 m=D3(m,cu); m.apply_translation([*-off,0]); mesh['platta']=m
 af=3.55; hexa=Polygon([(af/math.sqrt(3)*math.cos(k*math.pi/3),af/math.sqrt(3)*math.sin(k*math.pi/3)) for k in range(6)])
-mesh['lock']=ex(Point(0,0).buffer(4.8,48).difference(hexa),4.0)
+mesh['lock']=chx(Point(0,0).buffer(4.8,48).difference(hexa),4.0)
 os.makedirs('stl',exist_ok=True)
 for k,m in mesh.items():
     m.export(f'stl/{k}.stl'); print(k,m.is_watertight,m.is_volume,m.extents.round(1),round(m.volume/1000,1),'cm3',m.body_count)

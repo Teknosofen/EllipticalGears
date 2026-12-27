@@ -30,14 +30,18 @@ Five gears of different sizes, with one to five lobes. Turn the largest at a ste
 |---|---|---|
 | Parts | 5 gears, base plate, 5 caps + 1 spare | 6 gears, base plate, crank, 4 caps + 1 spare |
 | Print time | about 3 h 50 min | about 3 h 15 min |
-| Filament | about 59 g PLA | about 57 g PLA |
+| Filament | about 58 g PLA | about 57 g PLA |
 
 The `.bgcode` files are sliced for a Prusa MK3.5 with PLA, a 0.4 mm nozzle and 0.2 mm layers. Everything for one model fits on a single print bed. For another printer, slice the STL files.
 
 > [!NOTE]
-> Both models have been test-printed, and elephant footing can make assembly tricky.
+> Both models have been test-printed. In the first version, elephant footing made assembly tricky: the holes had to be reamed and every tooth trimmed.
 >
-> If parts are tight, trim the flared edge of the first layer with a sharp knife, in the holes and splines as well as on the teeth. You can also increase *Elephant foot compensation* in PrusaSlicer. The supplied files use 0.2 mm.
+> The current files therefore have a 0.5 mm chamfer around the underside of all teeth, holes and splines, and slightly wider axle holes. This version has not been test-printed yet.
+>
+> If parts are still tight, trim the edge of the first layer with a sharp knife, or increase *Elephant foot compensation* in PrusaSlicer. The supplied files use 0.2 mm.
+
+The base plate axles are the same in both versions, so an existing plate can be reused. The files ending in `_utan_platta` (without plate) print everything except the plate.
 
 ## Assembly
 
