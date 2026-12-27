@@ -39,11 +39,13 @@ CONTENTS
                       paths (/home/claude/...) that must be changed to run them.
 
 PRINTING NOTES
-Both models have been test-printed. In the first version, elephant footing
-made assembly tricky: the holes had to be reamed and every tooth trimmed.
-The current files have a 0.5 mm chamfer around the underside of all teeth,
-holes and splines, and slightly wider axle holes. This version has not been
-test-printed yet.
+Each model takes two prints: the version 2 gears (files ending in
+_utan_platta, "without plate") and the version 3 base plate with a bridge
+(files with v3_platta_brygga).
 
-The base plate axles are unchanged, so an existing plate can be reused. Files
-ending in _utan_platta (without plate) print everything except the plate.
+Version 1  Test-printed. Elephant footing made assembly tricky.
+Version 2  Chamfered undersides and wider axle holes. Test-printed and easy to
+           assemble, but the gears could tilt out of mesh.
+Version 3  Same gears, new base plate: thicker axles, wider supports, less
+           vertical play, and an optional bridge that joins the tops of the
+           axles. Not test-printed yet.
